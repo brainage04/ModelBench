@@ -1,0 +1,39 @@
+{
+  "id": "gs-empty-render",
+  "type": "web",
+  "tier": "M",
+  "repo": "https://github.com/brainage04/GifStudio",
+  "fix": "2f80f3f3491d7239963e1d8daa452f0b18a43579",
+  "hidden": [
+    "src/lib/GifRenderer.test.ts"
+  ],
+  "gate": [
+    {
+      "name": "lint",
+      "cmd": "npm run lint"
+    },
+    {
+      "name": "check",
+      "cmd": "npm run check"
+    },
+    {
+      "name": "tests",
+      "cmd": "npx vitest run"
+    }
+  ],
+  "grade": {
+    "name": "grade",
+    "cmd": "npx vitest run src/lib/GifRenderer.test.ts",
+    "timeout": 1800
+  },
+  "agent_tests": {
+    "kind": "files",
+    "path_re": "\\.test\\.ts$",
+    "cmd": "npx vitest run {file}"
+  },
+  "max_hours": 3,
+  "setup": [
+    "npm ci"
+  ],
+  "parent": "fceed9aa8ce3a7067c0991185e91f3d373a48748"
+}

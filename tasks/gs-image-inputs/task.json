@@ -1,0 +1,39 @@
+{
+  "id": "gs-image-inputs",
+  "type": "web",
+  "tier": "S",
+  "repo": "https://github.com/brainage04/GifStudio",
+  "fix": "6ecb49bfac982748dbcaf00103f7be762f158e39",
+  "hidden": [
+    "src/lib/GifRenderer.test.ts"
+  ],
+  "gate": [
+    {
+      "name": "lint",
+      "cmd": "npm run lint"
+    },
+    {
+      "name": "check",
+      "cmd": "npm run check"
+    },
+    {
+      "name": "tests",
+      "cmd": "npx vitest run"
+    }
+  ],
+  "grade": {
+    "name": "grade",
+    "cmd": "npx vitest run src/lib/GifRenderer.test.ts",
+    "timeout": 1800
+  },
+  "agent_tests": {
+    "kind": "files",
+    "path_re": "\\.test\\.ts$",
+    "cmd": "npx vitest run {file}"
+  },
+  "max_hours": 2,
+  "setup": [
+    "npm ci"
+  ],
+  "parent": "a46e7d79ba739e0a11bc5223cd0823910d154e67"
+}

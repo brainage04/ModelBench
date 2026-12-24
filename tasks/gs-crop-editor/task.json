@@ -1,0 +1,39 @@
+{
+  "id": "gs-crop-editor",
+  "type": "web",
+  "tier": "F",
+  "repo": "https://github.com/brainage04/GifStudio",
+  "fix": "e6ae7f42b7f664c4105a6990f8c6a3da48167c83",
+  "hidden": [
+    "src/lib/boxGeometry.test.ts"
+  ],
+  "gate": [
+    {
+      "name": "lint",
+      "cmd": "npm run lint"
+    },
+    {
+      "name": "check",
+      "cmd": "npm run check"
+    },
+    {
+      "name": "tests",
+      "cmd": "npx vitest run"
+    }
+  ],
+  "grade": {
+    "name": "grade",
+    "cmd": "npx vitest run src/lib/boxGeometry.test.ts",
+    "timeout": 1800
+  },
+  "agent_tests": {
+    "kind": "files",
+    "path_re": "\\.test\\.ts$",
+    "cmd": "npx vitest run {file}"
+  },
+  "max_hours": 4,
+  "setup": [
+    "npm ci"
+  ],
+  "parent": "01d87b7e34fd8adf735d2354b1456d88d30a370c"
+}

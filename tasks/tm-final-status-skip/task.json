@@ -1,0 +1,39 @@
+{
+  "id": "tm-final-status-skip",
+  "type": "app",
+  "tier": "M",
+  "repo": "https://github.com/brainage04/Spotless",
+  "fix": "0f5569de196ddc8c68fd271e3fd6a21a76cbaefb",
+  "hidden": [],
+  "splice": [
+    "linux/crates/tunemesh-worker/src/job.rs"
+  ],
+  "gate": [
+    {
+      "name": "clippy",
+      "cmd": "cd linux && nix develop .. -c cargo clippy -p tunemesh-worker --all-targets -- -D warnings",
+      "mem": "8G",
+      "timeout": 3600
+    },
+    {
+      "name": "tests",
+      "cmd": "cd linux && nix develop .. -c cargo test -p tunemesh-worker",
+      "mem": "8G",
+      "timeout": 3600
+    }
+  ],
+  "grade": {
+    "name": "grade",
+    "cmd": "cd linux && nix develop .. -c cargo test -p tunemesh-worker job",
+    "mem": "8G",
+    "timeout": 3600
+  },
+  "agent_tests": {
+    "kind": "rust_splice",
+    "path_re": "\\.rs$",
+    "cmd": "cd linux && nix develop .. -c cargo test -p tunemesh-worker",
+    "mem": "8G"
+  },
+  "max_hours": 3,
+  "parent": "9bc3927027e484bac19881e1af123c9a64a69e69"
+}

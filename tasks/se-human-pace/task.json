@@ -1,0 +1,32 @@
+{
+  "id": "se-human-pace",
+  "type": "discord",
+  "tier": "F",
+  "repo": "https://github.com/brainage04/SocialEmbedFixer",
+  "fix": "9525abcb4abb2331e31543b33e8e50498e88a7b2",
+  "hidden": [
+    "common/linkSettings.test.ts",
+    "common/sentMessages.test.ts"
+  ],
+  "gate": [
+    {
+      "name": "tests",
+      "cmd": "npm test"
+    }
+  ],
+  "grade": {
+    "name": "grade",
+    "cmd": "npx tsx --test common/linkSettings.test.ts common/sentMessages.test.ts",
+    "timeout": 1800
+  },
+  "agent_tests": {
+    "kind": "files",
+    "path_re": "\\.test\\.ts$",
+    "cmd": "npx tsx --test {file}"
+  },
+  "max_hours": 4,
+  "setup": [
+    "npm ci"
+  ],
+  "parent": "70408cbda877a3b30570d1b8a4f17df04a11103b"
+}

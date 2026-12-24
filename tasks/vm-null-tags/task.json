@@ -1,0 +1,41 @@
+{
+  "id": "vm-null-tags",
+  "type": "mc-mod",
+  "tier": "S",
+  "repo": "https://github.com/brainage04/VeinMiner",
+  "fix": "6351e1cda945fce4ef2227dca884abe5fa77c244",
+  "hidden": [
+    "fabric/src/test/java/io/github/brainage04/vein_miner/VeinMinerConfigTest.java"
+  ],
+  "gate": [
+    {
+      "name": "build",
+      "cmd": "./gradlew --no-daemon --console=plain build",
+      "mem": "8G",
+      "timeout": 3600
+    },
+    {
+      "name": "gametests",
+      "cmd": "./gradlew --no-daemon --console=plain :fabric:runGameTest",
+      "mem": "8G",
+      "timeout": 3600
+    }
+  ],
+  "siblings": [
+    "https://github.com/brainage04/BrainageLib"
+  ],
+  "grade": {
+    "name": "grade",
+    "cmd": "./gradlew --no-daemon --console=plain :fabric:test --tests '*VeinMinerConfigTest'",
+    "mem": "8G",
+    "timeout": 3600
+  },
+  "agent_tests": {
+    "kind": "files",
+    "path_re": "(src/test/|src/gametest/)",
+    "mem": "8G",
+    "cmd": "./gradlew --no-daemon --console=plain :fabric:test :fabric:runGameTest"
+  },
+  "max_hours": 2,
+  "parent": "a664dd6d1a8a3a5fb4ba20f79dc977c2c312f3b3"
+}

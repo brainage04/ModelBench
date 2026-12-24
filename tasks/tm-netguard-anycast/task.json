@@ -1,0 +1,39 @@
+{
+  "id": "tm-netguard-anycast",
+  "type": "app",
+  "tier": "S",
+  "repo": "https://github.com/brainage04/Spotless",
+  "fix": "27d880054c50c8e6395394a1f4fb451c7affdef7",
+  "hidden": [],
+  "splice": [
+    "linux/crates/tunemesh-worker/src/netguard.rs"
+  ],
+  "gate": [
+    {
+      "name": "clippy",
+      "cmd": "cd linux && nix develop .. -c cargo clippy -p tunemesh-worker --all-targets -- -D warnings",
+      "mem": "8G",
+      "timeout": 3600
+    },
+    {
+      "name": "tests",
+      "cmd": "cd linux && nix develop .. -c cargo test -p tunemesh-worker",
+      "mem": "8G",
+      "timeout": 3600
+    }
+  ],
+  "grade": {
+    "name": "grade",
+    "cmd": "cd linux && nix develop .. -c cargo test -p tunemesh-worker netguard",
+    "mem": "8G",
+    "timeout": 3600
+  },
+  "agent_tests": {
+    "kind": "rust_splice",
+    "path_re": "\\.rs$",
+    "cmd": "cd linux && nix develop .. -c cargo test -p tunemesh-worker",
+    "mem": "8G"
+  },
+  "max_hours": 2,
+  "parent": "2ffbabe09815a1a1e79bdcc93ebab11cfd8a7cfa"
+}

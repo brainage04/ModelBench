@@ -1,0 +1,31 @@
+{
+  "id": "se-instagram-share",
+  "type": "discord",
+  "tier": "S",
+  "repo": "https://github.com/brainage04/SocialEmbedFixer",
+  "fix": "1aa292c019b0509570b0784bc714585937a4fe49",
+  "hidden": [
+    "common/embedUrls.test.ts"
+  ],
+  "gate": [
+    {
+      "name": "tests",
+      "cmd": "npm test"
+    }
+  ],
+  "grade": {
+    "name": "grade",
+    "cmd": "npx tsx --test common/embedUrls.test.ts",
+    "timeout": 1800
+  },
+  "agent_tests": {
+    "kind": "files",
+    "path_re": "\\.test\\.ts$",
+    "cmd": "npx tsx --test {file}"
+  },
+  "max_hours": 2,
+  "setup": [
+    "npm ci"
+  ],
+  "parent": "79dec6964dfb73b9a233ec610e03d02550620d05"
+}
